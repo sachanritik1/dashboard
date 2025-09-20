@@ -18,15 +18,12 @@ const chartData = [
   { month: "Jun", actual: 24, proj: 26 },
 ];
 
-// Use theme-aware chart palette tokens so colors are distinct and work in light/dark.
-// Theme-aware colors to match the screenshot (light blue base + muted gray cap)
+// Colors: keep the soft blue identical across light/dark for consistency.
+// "actual" gets a single color so it doesn't shift with theme; "proj" stays a neutral gray.
 const config = {
   actual: {
     label: "Actual",
-    theme: {
-      light: "oklch(0.85 0.07 240)", // soft blue in light
-      dark: "oklch(0.72 0.06 240)", // soft blue in dark
-    },
+    color: "oklch(0.78 0.07 240)", // soft blue (same in light/dark)
   },
   proj: {
     label: "Projected",

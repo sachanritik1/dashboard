@@ -25,6 +25,7 @@ const chartData = [
 ];
 
 const chartConfig = {
+  // Lavender for current week (matches screenshot)
   current: {
     label: (
       <span className="flex items-center gap-1">
@@ -32,9 +33,12 @@ const chartConfig = {
         <span className="text-muted-foreground">$58,211</span>
       </span>
     ),
-    // Use the CSS variable directly so it resolves properly in light/dark themes
-    color: "var(--foreground)",
+    theme: {
+      light: "oklch(0.82 0.06 290)",
+      dark: "oklch(0.76 0.06 290)",
+    },
   },
+  // Soft blue for previous week (filled area)
   previous: {
     label: (
       <span className="flex items-center gap-1">
@@ -42,10 +46,13 @@ const chartConfig = {
         <span className="text-muted-foreground">$68,768</span>
       </span>
     ),
-    color: "var(--primary)",
+    theme: {
+      light: "oklch(0.85 0.07 240)",
+      dark: "oklch(0.72 0.06 240)",
+    },
   },
-  // Use the CSS variable directly for projection as well
-  projection: { label: "Projected", color: "var(--foreground)" },
+  // Projection uses the same hue as current but dashed
+  projection: { label: "Projected", color: "var(--color-current)" },
 } satisfies ChartConfig;
 
 export function ChartAreaInteractive() {
@@ -108,6 +115,7 @@ export function ChartAreaInteractive() {
               fill="url(#fillPrevious)"
               stroke="var(--color-previous)"
               strokeWidth={2}
+              legendType="none"
             />
             {/* Current week (dark line + subtle fill) */}
             <Area
@@ -116,6 +124,7 @@ export function ChartAreaInteractive() {
               fill="url(#fillCurrent)"
               stroke="var(--color-current)"
               strokeWidth={2}
+              legendType="none"
             />
             {/* Projection (dashed line continuing) */}
             <Line
@@ -128,9 +137,22 @@ export function ChartAreaInteractive() {
               connectNulls
               legendType="none"
             />
+            {/* Custom legend to force order: Current first, then Previous */}
             <ChartLegend
               verticalAlign="top"
               align="left"
+              payload={[
+                {
+                  value: "current",
+                  type: "circle",
+                  color: "var(--color-current)",
+                },
+                {
+                  value: "previous",
+                  type: "circle",
+                  color: "var(--color-previous)",
+                },
+              ]}
               content={<ChartLegendContent verticalAlign="top" />}
             />
           </AreaChart>
