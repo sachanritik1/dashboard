@@ -55,7 +55,7 @@ const chartConfig = {
   projection: { label: "Projected", color: "var(--color-current)" },
 } satisfies ChartConfig;
 
-export function ChartAreaInteractive() {
+export function RevenueChart() {
   return (
     <Card className="@container/card h-full">
       <CardHeader>

@@ -1,4 +1,4 @@
-import { ChartAreaInteractive } from "./_sections/chart-area-interactive";
+import { RevenueChart } from "./_sections/revenue-chart";
 import { SectionCards } from "./_sections/section-cards";
 import { RevenueByLocation } from "./_sections/revenue-by-location";
 import { TopProductsTable } from "./_sections/top-products";
@@ -20,7 +20,7 @@ export default function Page() {
           </div>
           <div className=" grid grid-cols-12 gap-7">
             <div className="col-span-8">
-              <ChartAreaInteractive />
+              <RevenueChart />
             </div>
             <div className="col-span-4">
               <RevenueByLocation />
