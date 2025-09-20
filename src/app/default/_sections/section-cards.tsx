@@ -1,11 +1,7 @@
 import { IconTrendingDown, IconTrendingUp } from "@tabler/icons-react";
 
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardTitle } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 
 type BadgeVariant = {
   icon: "up" | "down" | null;
@@ -16,13 +12,24 @@ interface SectionCardProps {
   title: string;
   value: string;
   badge?: BadgeVariant;
+  className?: string;
 }
 
-export default function SectionCard({ title, value, badge }: SectionCardProps) {
+export default function SectionCard({
+  title,
+  value,
+  badge,
+  className = "",
+}: SectionCardProps) {
   return (
-    <Card className="@container/card py-7 flex flex-col justify-center items-center">
+    <Card
+      className={cn(
+        "@container/card py-7 flex flex-col justify-center items-center border-none shadow-none",
+        className
+      )}
+    >
       <CardContent className="px-7">
-        <CardDescription>{title}</CardDescription>
+        <h2 className="text-sm font-semibold">{title}</h2>
         <div className="flex items-center gap-2 ">
           <CardTitle className="text-2xl font-semibold tabular-nums">
             {value}
@@ -48,6 +55,7 @@ type CardItem = {
   title: string;
   value: string;
   badge: { icon: "up" | "down" | null; text: string };
+  class?: string;
 };
 
 const cards: CardItem[] = [
@@ -56,6 +64,7 @@ const cards: CardItem[] = [
     title: "Customers",
     value: "3,781",
     badge: { icon: "up", text: "+11.01%" },
+    class: "bg-[#E3F5FF] text-black",
   },
   {
     id: "orders",
@@ -74,6 +83,7 @@ const cards: CardItem[] = [
     title: "Growth",
     value: "30.1%",
     badge: { icon: "up", text: "+6.08%" },
+    class: "bg-[#E5ECF6] text-black",
   },
 ];
 
@@ -86,6 +96,7 @@ export function SectionCards() {
           title={c.title}
           value={c.value}
           badge={c.badge}
+          className={c.class}
         />
       ))}
     </div>

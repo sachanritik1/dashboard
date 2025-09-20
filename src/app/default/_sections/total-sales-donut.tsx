@@ -24,7 +24,7 @@ export function TotalSalesDonut() {
   );
 
   return (
-    <Card className="h-full">
+    <Card className="h-full border-none shadow-none">
       <CardHeader>
         <CardTitle className="text-base">Total Sales</CardTitle>
       </CardHeader>

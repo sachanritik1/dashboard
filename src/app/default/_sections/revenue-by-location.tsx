@@ -11,7 +11,7 @@ export function RevenueByLocation() {
     ["Singapore", "61K"],
   ];
   return (
-    <Card className="h-full">
+    <Card className="h-full shadow-none border-none">
       <CardHeader>
         <CardTitle className="text-base">Revenue by Location</CardTitle>
       </CardHeader>

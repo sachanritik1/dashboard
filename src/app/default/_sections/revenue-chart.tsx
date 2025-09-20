@@ -57,7 +57,7 @@ const chartConfig = {
 
 export function RevenueChart() {
   return (
-    <Card className="@container/card h-full">
+    <Card className="@container/card h-full border-none shadow-none">
       <CardHeader>
         <CardTitle>Revenue</CardTitle>
       </CardHeader>

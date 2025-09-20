@@ -23,7 +23,7 @@ const chartData = [
 const config = {
   actual: {
     label: "Actual",
-    color: "oklch(0.78 0.07 240)", // soft blue (same in light/dark)
+    color: "#A8C5DA", // soft blue (same in light/dark)
   },
   proj: {
     label: "Projected",
@@ -42,13 +42,14 @@ export function ProjectionsActualsCard() {
   }));
 
   return (
-    <Card className="h-full">
+    <Card className="h-full border-none shadow-none">
       <CardHeader>
         <CardTitle className="text-base">Projections vs Actuals</CardTitle>
       </CardHeader>
       <CardContent className="pb-6">
         <ChartContainer config={config} className="h-[180px] w-full">
-          <BarChart data={stackedData} barCategoryGap={24}>
+          {/* Reduce category gap and set explicit barSize to make bars wider */}
+          <BarChart data={stackedData} barCategoryGap={12}>
             <CartesianGrid vertical={false} />
             <YAxis
               tickLine={false}
@@ -70,7 +71,8 @@ export function ProjectionsActualsCard() {
               dataKey="actual"
               fill="var(--color-actual)"
               stackId="a"
-              radius={[6, 6, 0, 0]}
+              radius={[0, 0, 0, 0]}
+              barSize={20}
             />
             {/* Cap = Projected - Actual (gray) */}
             <Bar
@@ -78,7 +80,8 @@ export function ProjectionsActualsCard() {
               dataKey="projCap"
               fill="var(--color-proj)"
               stackId="a"
-              radius={[6, 6, 0, 0]}
+              radius={[4, 4, 0, 0]}
+              barSize={20}
             />
           </BarChart>
         </ChartContainer>
