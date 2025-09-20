@@ -1,9 +1,9 @@
-import { ChartAreaInteractive } from "../../components/chart-area-interactive";
-import { SectionCards } from "../../components/section-cards";
-import { RevenueByLocation } from "../../components/revenue-by-location";
-import { TopProductsTable } from "../../components/top-products";
-import { TotalSalesDonut } from "../../components/total-sales-donut";
-import { ProjectionsActualsCard } from "../../components/projections-actuals";
+import { ChartAreaInteractive } from "./_sections/chart-area-interactive";
+import { SectionCards } from "./_sections/section-cards";
+import { RevenueByLocation } from "./_sections/revenue-by-location";
+import { TopProductsTable } from "./_sections/top-products";
+import { TotalSalesDonut } from "../../../total-sales-donut";
+import { ProjectionsActualsCard } from "./_sections/projections-actuals";
 
 export default function Page() {
   return (

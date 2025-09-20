@@ -1,4 +1,4 @@
-import type { Order } from "../../components/orders-table";
+import type { Order } from "../app/orders/_sections/orders-table";
 
 const now = Date.now();
 

@@ -1,5 +1,5 @@
-import { OrdersTable } from "../../components/orders-table";
-import { orders } from "./data";
+import { OrdersTable } from "./_sections/orders-table";
+import { orders } from "../../data/orders";
 
 export default function OrdersPage() {
   return (
