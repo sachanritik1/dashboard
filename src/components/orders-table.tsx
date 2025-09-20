@@ -27,13 +27,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+// Removed Select-based status filter; using dropdown menu on filter icon instead
 import {
   IconChevronLeft,
   IconChevronRight,
@@ -45,6 +39,14 @@ import {
 } from "@tabler/icons-react";
 import { ArrowDownUp } from "lucide-react";
 import { formatTimeAgo, formatShortDate } from "@/lib/time";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 export type Order = {
   id: string;
@@ -198,42 +200,47 @@ export function OrdersTable({ data }: { data: Order[] }) {
           <Button variant="ghost">
             <IconPlus />
           </Button>
-          <Button variant="ghost">
-            <IconFilter />
-          </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" aria-label="Filter">
+                <IconFilter />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" side="bottom">
+              <DropdownMenuLabel>Status</DropdownMenuLabel>
+              <DropdownMenuRadioGroup
+                value={status}
+                onValueChange={(val) => {
+                  setStatus(val);
+                  const col = table.getColumn("status");
+                  if (col) col.setFilterValue(val === "all" ? undefined : val);
+                }}
+              >
+                {(
+                  [
+                    "all",
+                    "In Progress",
+                    "Complete",
+                    "Pending",
+                    "Approved",
+                    "Rejected",
+                  ] as const
+                ).map((s) => (
+                  <DropdownMenuRadioItem key={s} value={s}>
+                    {s !== "all" ? (
+                      <StatusDot status={s as Order["status"]} />
+                    ) : null}
+                    {s[0].toUpperCase() + s.slice(1)}
+                  </DropdownMenuRadioItem>
+                ))}
+              </DropdownMenuRadioGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
           <Button variant="ghost">
             <ArrowDownUp />
           </Button>
         </div>
         <div className="flex items-center gap-2">
-          <Select
-            value={status}
-            onValueChange={(val) => {
-              setStatus(val);
-              const col = table.getColumn("status");
-              if (col) col.setFilterValue(val === "all" ? undefined : val);
-            }}
-          >
-            <SelectTrigger className="w-36" size="sm">
-              <SelectValue placeholder="Status" />
-            </SelectTrigger>
-            <SelectContent side="top">
-              {(
-                [
-                  "all",
-                  "In Progress",
-                  "Complete",
-                  "Pending",
-                  "Approved",
-                  "Rejected",
-                ] as const
-              ).map((s) => (
-                <SelectItem key={s} value={s}>
-                  {s[0].toUpperCase() + s.slice(1)}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
           <Input
             placeholder="Search"
             value={query}
