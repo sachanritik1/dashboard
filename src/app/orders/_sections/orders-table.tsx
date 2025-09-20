@@ -196,7 +196,7 @@ export function OrdersTable({ data }: { data: Order[] }) {
     <div className="space-y-3">
       <h2>Order List</h2>
       <div className="flex items-center justify-between bg-accent rounded-lg p-2">
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-2">
           <Button variant="ghost">
             <IconPlus />
           </Button>
@@ -245,7 +245,7 @@ export function OrdersTable({ data }: { data: Order[] }) {
             placeholder="Search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-64 h-8"
+            className="w-42 sm:w-64 h-8"
             aria-label="Search orders"
           />
         </div>
