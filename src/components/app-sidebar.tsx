@@ -41,11 +41,7 @@ const data = {
       url: "/default",
       icon: IconDashboard,
     },
-    {
-      title: "E-Commerce",
-      url: "/e-commerce",
-      icon: IconListDetails,
-    },
+
     {
       title: "Orders",
       url: "/orders",
