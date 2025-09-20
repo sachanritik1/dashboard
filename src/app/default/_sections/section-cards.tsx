@@ -20,15 +20,15 @@ interface SectionCardProps {
 
 export default function SectionCard({ title, value, badge }: SectionCardProps) {
   return (
-    <Card className="@container/card">
-      <CardContent>
+    <Card className="@container/card py-7 flex flex-col justify-center items-center">
+      <CardContent className="px-7">
         <CardDescription>{title}</CardDescription>
-        <div className="flex items-center gap-2">
-          <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
+        <div className="flex items-center gap-2 ">
+          <CardTitle className="text-2xl font-semibold tabular-nums">
             {value}
           </CardTitle>
           {badge ? (
-            <div className="inline-flex items-center gap-1 text-sm">
+            <div className="inline-flex items-center gap-1 text-xs">
               {badge.icon === "up" ? (
                 <IconTrendingUp className="size-4" />
               ) : badge.icon === "down" ? (
