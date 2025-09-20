@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SaaS Dashboard (Shadcn + Next.js)
+
+Pixel‑perfect implementation of a SaaS dashboard based on the provided designs. Built with Next.js App Router, Tailwind v4, shadcn/ui, TanStack Table, Recharts, and Framer Motion.
+
+Live demo: add-your-vercel-url-here
+
+## Features
+
+- Dark & Light themes with system preference and toggle
+- Home Dashboard: KPI cards, interactive area chart, revenue by location, top products table, total sales donut, right notifications rail
+- Orders List: search, status filter, sorting, pagination, row actions
+- Motion and micro‑interactions using Framer Motion and subtle hover/focus states
+- Accessible components: keyboard focus, ARIA labels, semantic tables
+- Responsive layouts across desktop/tablet/mobile
 
 ## Getting Started
 
-First, run the development server:
+1. Install dependencies
+
+```bash
+npm i
+```
+
+1. Run the dev server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open <http://localhost:3000> to view. The main dashboard is at `/dashboard` and orders at `/orders`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Next.js 15 (App Router) + React 19
+- Tailwind CSS v4
+- shadcn/ui (Radix primitives)
+- TanStack Table v8
+- Recharts (charts)
+- Framer Motion (animations)
 
-## Learn More
+## Design Decisions & Notes
 
-To learn more about Next.js, take a look at the following resources:
+- UI library: shadcn/ui was used as requested to ensure high‑quality primitives and theming.
+- Charts: Recharts provides performant, accessible charts; gradients and colors match tokens.
+- Micro‑interactions: subtle motion on card mount, hover states, focus outlines; no blocking animations.
+- Accessibility: tables use semantic roles; buttons/controls have labels and keyboard focus.
+- Responsiveness: CSS grid and container queries ensure clean breakpoints; right rail collapses on smaller screens.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Improvements
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Hook up real data via API layer (React Query) and add skeleton loading states
+- Add end‑to‑end tests (Playwright/Cypress) and visual regression testing
+- Add column visibility and CSV export to Orders
 
-## Deploy on Vercel
+## Deploy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Deploy easily to Vercel:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run build
+npm start
+```
+
+Then push to GitHub and import the repo on Vercel. Add the deployed URL back to this README under Live demo.
+
