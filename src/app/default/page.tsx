@@ -2,7 +2,7 @@ import { RevenueChart } from "./_sections/revenue-chart";
 import { SectionCards } from "./_sections/section-cards";
 import { RevenueByLocation } from "./_sections/revenue-by-location";
 import { TopProductsTable } from "./_sections/top-products";
-import { TotalSalesDonut } from "../../../total-sales-donut";
+import { TotalSalesDonut } from "./_sections/total-sales-donut";
 import { ProjectionsActualsCard } from "./_sections/projections-actuals";
 
 export default function Page() {
