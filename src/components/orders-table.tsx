@@ -6,20 +6,18 @@ import {
   getCoreRowModel,
   getPaginationRowModel,
   getSortedRowModel,
-  SortingState,
+  getFilteredRowModel,
   useReactTable,
   flexRender,
+} from "@tanstack/react-table";
+import type {
+  ColumnFiltersState,
+  FilterFn,
+  SortingState,
 } from "@tanstack/react-table";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import {
   Table,
   TableBody,
@@ -39,19 +37,22 @@ import {
 import {
   IconChevronLeft,
   IconChevronRight,
-  IconDotsVertical,
+  IconChevronUp,
+  IconChevronDown,
   IconPlus,
   IconFilter,
-  IconSortAscending,
   IconCalendar,
 } from "@tabler/icons-react";
+import { ArrowDownUp } from "lucide-react";
+import { formatTimeAgo, formatShortDate } from "@/lib/time";
 
 export type Order = {
   id: string;
   user: { name: string; avatar?: string };
   project: string;
   address: string;
-  date: string;
+  // unix ms timestamp
+  date: number;
   status: "In Progress" | "Complete" | "Pending" | "Approved" | "Rejected";
 };
 
@@ -71,6 +72,32 @@ const StatusDot: React.FC<{ status: Order["status"] }> = ({ status }) => {
       aria-hidden
       className={`mr-2 inline-block size-2 rounded-full ${color}`}
     />
+  );
+};
+
+// Column filter for exact status match
+const statusFilterFn: FilterFn<Order> = (row, columnId, filterValue) => {
+  if (!filterValue) return true;
+  return String(row.getValue(columnId)) === String(filterValue);
+};
+
+// Global search across multiple fields, including formatted dates
+const globalFilterFn: FilterFn<Order> = (row, _columnId, filterValue) => {
+  const q = String(filterValue ?? "")
+    .trim()
+    .toLowerCase();
+  if (!q) return true;
+  const r = row.original;
+  const formattedDate = `${formatTimeAgo(r.date)} ${formatShortDate(
+    r.date
+  )}`.toLowerCase();
+  return (
+    r.id.toLowerCase().includes(q) ||
+    r.user.name.toLowerCase().includes(q) ||
+    r.project.toLowerCase().includes(q) ||
+    r.address.toLowerCase().includes(q) ||
+    r.status.toLowerCase().includes(q) ||
+    formattedDate.includes(q)
   );
 };
 
@@ -94,7 +121,7 @@ const columns: ColumnDef<Order>[] = [
         .slice(0, 2);
       return (
         <div className="flex items-center gap-2">
-          <Avatar className="size-6">
+          <Avatar className="size-8">
             <AvatarImage src={user.avatar} alt={user.name} />
             <AvatarFallback>{initials}</AvatarFallback>
           </Avatar>
@@ -114,16 +141,22 @@ const columns: ColumnDef<Order>[] = [
   {
     accessorKey: "date",
     header: "Date",
-    cell: ({ getValue }) => (
-      <div className="flex items-center gap-2 text-muted-foreground">
-        <IconCalendar className="size-4" />
-        <span>{getValue() as string}</span>
-      </div>
-    ),
+    cell: ({ getValue }) => {
+      const ts = getValue() as number;
+      return (
+        <div className="flex items-center gap-2 text-muted-foreground">
+          <IconCalendar className="size-4" />
+          <div className="flex flex-col">
+            <span>{formatTimeAgo(ts)}</span>
+          </div>
+        </div>
+      );
+    },
   },
   {
     accessorKey: "status",
     header: "Status",
+    filterFn: statusFilterFn,
     cell: ({ getValue }) => {
       const status = getValue() as Order["status"];
       return (
@@ -134,80 +167,53 @@ const columns: ColumnDef<Order>[] = [
       );
     },
   },
-  {
-    id: "actions",
-    enableHiding: false,
-    cell: () => (
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="size-8 text-muted-foreground"
-          >
-            <IconDotsVertical />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-40">
-          <DropdownMenuItem>View</DropdownMenuItem>
-          <DropdownMenuItem>Edit</DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-    ),
-  },
 ];
 
 export function OrdersTable({ data }: { data: Order[] }) {
   const [sorting, setSorting] = React.useState<SortingState>([]);
   const [query, setQuery] = React.useState("");
   const [status, setStatus] = React.useState<string>("all");
-
-  const filtered = React.useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return data
-      .filter((r) => (status === "all" ? true : r.status === status))
-      .filter((r) =>
-        q
-          ? r.id.toLowerCase().includes(q) ||
-            r.user.name.toLowerCase().includes(q) ||
-            r.project.toLowerCase().includes(q) ||
-            r.address.toLowerCase().includes(q) ||
-            r.status.toLowerCase().includes(q)
-          : true
-      );
-  }, [data, query, status]);
+  const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
+    []
+  );
 
   const table = useReactTable({
-    data: filtered,
+    data,
     columns,
-    state: { sorting },
+    state: { sorting, columnFilters, globalFilter: query },
     onSortingChange: setSorting,
+    onColumnFiltersChange: setColumnFilters,
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
+    getFilteredRowModel: getFilteredRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
+    globalFilterFn,
   });
 
   return (
     <div className="space-y-3">
-      <div className="flex items-center justify-between px-4 lg:px-0">
+      <h2>Order List</h2>
+      <div className="flex items-center justify-between bg-accent rounded-lg p-2">
         <div className="flex items-center gap-2">
-          <Button size="sm" variant="outline">
+          <Button variant="ghost">
             <IconPlus />
-            Add
           </Button>
-          <Button size="sm" variant="outline" className="hidden sm:flex">
+          <Button variant="ghost">
             <IconFilter />
-            Filter
           </Button>
-          <Button size="sm" variant="outline" className="hidden sm:flex">
-            <IconSortAscending />
-            Sort
+          <Button variant="ghost">
+            <ArrowDownUp />
           </Button>
         </div>
         <div className="flex items-center gap-2">
-          <Select value={status} onValueChange={setStatus}>
+          <Select
+            value={status}
+            onValueChange={(val) => {
+              setStatus(val);
+              const col = table.getColumn("status");
+              if (col) col.setFilterValue(val === "all" ? undefined : val);
+            }}
+          >
             <SelectTrigger className="w-36" size="sm">
               <SelectValue placeholder="Status" />
             </SelectTrigger>
@@ -232,7 +238,7 @@ export function OrdersTable({ data }: { data: Order[] }) {
             placeholder="Search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-64"
+            className="w-64 h-8"
             aria-label="Search orders"
           />
         </div>
@@ -246,13 +252,37 @@ export function OrdersTable({ data }: { data: Order[] }) {
                   <TableHead
                     key={h.id}
                     onClick={h.column.getToggleSortingHandler?.()}
-                    className="cursor-pointer select-none"
+                    className={`select-none ${
+                      h.column.getCanSort() ? "cursor-pointer" : ""
+                    }`}
+                    aria-sort={
+                      h.column.getIsSorted()
+                        ? h.column.getIsSorted() === "asc"
+                          ? "ascending"
+                          : "descending"
+                        : undefined
+                    }
                   >
-                    {h.isPlaceholder
-                      ? null
-                      : typeof h.column.columnDef.header === "function"
-                      ? flexRender(h.column.columnDef.header, h.getContext())
-                      : (h.column.columnDef.header as string)}
+                    <div className="flex items-center gap-2">
+                      {h.isPlaceholder
+                        ? null
+                        : typeof h.column.columnDef.header === "function"
+                        ? flexRender(h.column.columnDef.header, h.getContext())
+                        : (h.column.columnDef.header as string)}
+
+                      {/* Sorting indicators: show a faint combined icon when sortable, and chevrons when actively sorted */}
+                      {h.column.getCanSort() ? (
+                        h.column.getIsSorted() ? (
+                          h.column.getIsSorted() === "asc" ? (
+                            <IconChevronUp className="size-4 text-muted-foreground" />
+                          ) : (
+                            <IconChevronDown className="size-4 text-muted-foreground" />
+                          )
+                        ) : (
+                          <ArrowDownUp className="size-4 text-muted-foreground opacity-60" />
+                        )
+                      ) : null}
+                    </div>
                   </TableHead>
                 ))}
               </TableRow>
@@ -274,42 +304,71 @@ export function OrdersTable({ data }: { data: Order[] }) {
           </TableBody>
         </Table>
       </div>
-      <div className="flex items-center justify-end gap-2">
-        <Select
-          value={(table.getState().pagination.pageIndex + 1).toString()}
-          onValueChange={(v) => table.setPageIndex(Number(v) - 1)}
+      <div className="flex items-center justify-end">
+        <nav
+          className="flex items-center gap-4"
+          role="navigation"
+          aria-label="Pagination"
         >
-          <SelectTrigger className="w-16" size="sm">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent side="top">
-            {Array.from({ length: table.getPageCount() }, (_, i) => (
-              <SelectItem key={i} value={(i + 1).toString()}>
-                {i + 1}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        <Button
-          variant="outline"
-          size="icon"
-          className="size-8"
-          onClick={() => table.previousPage()}
-          disabled={!table.getCanPreviousPage()}
-          aria-label="Previous page"
-        >
-          <IconChevronLeft />
-        </Button>
-        <Button
-          variant="outline"
-          size="icon"
-          className="size-8"
-          onClick={() => table.nextPage()}
-          disabled={!table.getCanNextPage()}
-          aria-label="Next page"
-        >
-          <IconChevronRight />
-        </Button>
+          <Button
+            variant="outline"
+            size="icon"
+            className="size-8"
+            onClick={() => table.previousPage()}
+            disabled={!table.getCanPreviousPage()}
+            aria-label="Previous page"
+          >
+            <IconChevronLeft />
+          </Button>
+
+          <ul className="flex items-center gap-3" role="list">
+            {(() => {
+              const current = table.getState().pagination.pageIndex;
+              const pageCount = table.getPageCount();
+
+              // Show up to 5 page buttons centered around the current page
+              const maxButtons = 5;
+              let start = Math.max(0, current - Math.floor(maxButtons / 2));
+              let end = start + maxButtons - 1;
+              if (end > pageCount - 1) {
+                end = pageCount - 1;
+                start = Math.max(0, end - (maxButtons - 1));
+              }
+
+              const items: number[] = [];
+              for (let i = start; i <= end; i++) items.push(i);
+
+              return items.map((p) => {
+                const isActive = p === current;
+                return (
+                  <li key={p} role="listitem">
+                    <Button
+                      variant={isActive ? "ghost" : "outline"}
+                      className={`h-10 w-10 rounded-md ${
+                        isActive ? "bg-muted text-white" : ""
+                      }`}
+                      onClick={() => table.setPageIndex(p)}
+                      aria-current={isActive ? "page" : undefined}
+                    >
+                      {p + 1}
+                    </Button>
+                  </li>
+                );
+              });
+            })()}
+          </ul>
+
+          <Button
+            variant="outline"
+            size="icon"
+            className="size-8"
+            onClick={() => table.nextPage()}
+            disabled={!table.getCanNextPage()}
+            aria-label="Next page"
+          >
+            <IconChevronRight />
+          </Button>
+        </nav>
       </div>
     </div>
   );
