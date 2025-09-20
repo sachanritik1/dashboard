@@ -3,7 +3,6 @@
 import { motion } from "framer-motion";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Sidebar, SidebarContent } from "@/components/ui/sidebar";
-import { useIsMobile } from "@/hooks/use-mobile";
 
 function Section({
   title,
@@ -22,8 +21,6 @@ function Section({
 
 // Right-anchored sidebar using the shared Sidebar system.
 export function RightRail(props: React.ComponentProps<typeof Sidebar>) {
-  const isMobile = useIsMobile();
-  if (isMobile) return null;
   return (
     <Sidebar side="right" variant="inset" collapsible="offcanvas" {...props}>
       <SidebarContent className="p-2">
