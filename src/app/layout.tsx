@@ -49,7 +49,7 @@ export default function RootLayout({
             <AppSidebar variant="inset" />
             <SidebarInset>
               <SiteHeader />
-              {children}
+              <div className="p-7">{children}</div>
             </SidebarInset>
             {/* Right-side rail behaves like a secondary sidebar */}
             <RightRail variant="inset" />
