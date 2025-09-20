@@ -352,7 +352,7 @@ export function OrdersTable({ data }: { data: Order[] }) {
                     <Button
                       variant={isActive ? "ghost" : "outline"}
                       className={`h-10 w-10 rounded-md ${
-                        isActive ? "bg-muted text-white" : ""
+                        isActive ? "bg-muted text-black dark:text-white" : ""
                       }`}
                       onClick={() => table.setPageIndex(p)}
                       aria-current={isActive ? "page" : undefined}
