@@ -14,7 +14,7 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <Card>
+    <Card className="border-none">
       <CardHeader>
         <CardTitle className="text-base">{title}</CardTitle>
       </CardHeader>
