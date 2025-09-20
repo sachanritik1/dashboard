@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Sidebar, SidebarContent } from "@/components/ui/sidebar";
 import { useIsMobile } from "@/hooks/use-mobile";
 
@@ -14,12 +13,10 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <Card className="border-none p-0">
-      <CardHeader>
-        <CardTitle className="text-base">{title}</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-3">{children}</CardContent>
-    </Card>
+    <div className="p-2 space-y-3">
+      <div className="text-base">{title}</div>
+      <div className="space-y-3">{children}</div>
+    </div>
   );
 }
 
