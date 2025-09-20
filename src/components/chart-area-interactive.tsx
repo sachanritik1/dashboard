@@ -1,14 +1,9 @@
-"use client"
+"use client";
 
-import * as React from "react"
-import { Area, AreaChart, CartesianGrid, Line, XAxis, YAxis } from "recharts"
+import * as React from "react";
+import { Area, AreaChart, CartesianGrid, Line, XAxis, YAxis } from "recharts";
 
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   ChartConfig,
   ChartContainer,
@@ -16,9 +11,9 @@ import {
   ChartLegendContent,
   ChartTooltip,
   ChartTooltipContent,
-} from "@/components/ui/chart"
+} from "@/components/ui/chart";
 
-export const description = "Revenue area chart with projection"
+export const description = "Revenue area chart with projection";
 
 const chartData = [
   { month: "Jan", current: 12, previous: 9, projection: null },
@@ -27,7 +22,7 @@ const chartData = [
   { month: "Apr", current: 13, previous: 12, projection: 14 },
   { month: "May", current: 18, previous: 20, projection: 20 },
   { month: "Jun", current: 24, previous: 22, projection: 26 },
-]
+];
 
 const chartConfig = {
   current: {
@@ -49,7 +44,7 @@ const chartConfig = {
     color: "var(--primary)",
   },
   projection: { label: "Projected", color: "hsl(var(--foreground))" },
-} satisfies ChartConfig
+} satisfies ChartConfig;
 
 export function ChartAreaInteractive() {
   return (
@@ -62,12 +57,28 @@ export function ChartAreaInteractive() {
           <AreaChart data={chartData} margin={{ left: 0, right: 0 }}>
             <defs>
               <linearGradient id="fillPrevious" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="var(--color-previous)" stopOpacity={0.6} />
-                <stop offset="95%" stopColor="var(--color-previous)" stopOpacity={0.08} />
+                <stop
+                  offset="5%"
+                  stopColor="var(--color-previous)"
+                  stopOpacity={0.6}
+                />
+                <stop
+                  offset="95%"
+                  stopColor="var(--color-previous)"
+                  stopOpacity={0.08}
+                />
               </linearGradient>
               <linearGradient id="fillCurrent" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="var(--color-current)" stopOpacity={0.25} />
-                <stop offset="95%" stopColor="var(--color-current)" stopOpacity={0.03} />
+                <stop
+                  offset="5%"
+                  stopColor="var(--color-current)"
+                  stopOpacity={0.25}
+                />
+                <stop
+                  offset="95%"
+                  stopColor="var(--color-current)"
+                  stopOpacity={0.03}
+                />
               </linearGradient>
             </defs>
             <CartesianGrid vertical={false} />
@@ -78,8 +89,16 @@ export function ChartAreaInteractive() {
               width={30}
               tickFormatter={(v) => (v === 0 ? "0" : `${v}M`)}
             />
-            <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} />
-            <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
+            <XAxis
+              dataKey="month"
+              tickLine={false}
+              axisLine={false}
+              tickMargin={8}
+            />
+            <ChartTooltip
+              cursor={false}
+              content={<ChartTooltipContent indicator="dot" />}
+            />
             {/* Previous week (blue filled area) */}
             <Area
               dataKey="previous"
@@ -107,10 +126,14 @@ export function ChartAreaInteractive() {
               connectNulls
               legendType="none"
             />
-            <ChartLegend verticalAlign="top" align="left" content={<ChartLegendContent verticalAlign="top" />} />
+            <ChartLegend
+              verticalAlign="top"
+              align="left"
+              content={<ChartLegendContent verticalAlign="top" />}
+            />
           </AreaChart>
         </ChartContainer>
       </CardContent>
     </Card>
-  )
+  );
 }
