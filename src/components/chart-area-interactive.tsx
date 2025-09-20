@@ -32,7 +32,8 @@ const chartConfig = {
         <span className="text-muted-foreground">$58,211</span>
       </span>
     ),
-    color: "hsl(var(--foreground))",
+    // Use the CSS variable directly so it resolves properly in light/dark themes
+    color: "var(--foreground)",
   },
   previous: {
     label: (
@@ -43,17 +44,18 @@ const chartConfig = {
     ),
     color: "var(--primary)",
   },
-  projection: { label: "Projected", color: "hsl(var(--foreground))" },
+  // Use the CSS variable directly for projection as well
+  projection: { label: "Projected", color: "var(--foreground)" },
 } satisfies ChartConfig;
 
 export function ChartAreaInteractive() {
   return (
-    <Card className="@container/card">
+    <Card className="@container/card h-full">
       <CardHeader>
         <CardTitle>Revenue</CardTitle>
       </CardHeader>
-      <CardContent className="px-2 pt-2 sm:px-6 sm:pt-4">
-        <ChartContainer config={chartConfig} className="h-[290px] w-full">
+      <CardContent className="px-2 pt-2 sm:px-6 sm:pt-4 h-full">
+        <ChartContainer config={chartConfig} className="h-full w-full">
           <AreaChart data={chartData} margin={{ left: 0, right: 0 }}>
             <defs>
               <linearGradient id="fillPrevious" x1="0" y1="0" x2="0" y2="1">

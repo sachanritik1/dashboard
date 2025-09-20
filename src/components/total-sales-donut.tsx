@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Pie, PieChart, Cell, ResponsiveContainer } from "recharts";
 
 const COLORS = [
-  "hsl(var(--primary))",
+  "var(--color-primary)",
   "#3b82f6",
   "#22c55e",
   "#f59e0b",
@@ -19,14 +19,16 @@ const data = [
 ];
 
 export function TotalSalesDonut() {
-  const centerPercent = "38.6"; // Match visual in mock
+  const centerPercent = Math.round(
+    (data[0].value / data.reduce((a, b) => a + b.value, 0)) * 100
+  );
 
   return (
-    <Card>
+    <Card className="h-full">
       <CardHeader>
         <CardTitle className="text-base">Total Sales</CardTitle>
       </CardHeader>
-      <CardContent className="flex items-center gap-6">
+      <CardContent className="flex flex-col items-center gap-6">
         <div className="relative h-40 w-40">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>

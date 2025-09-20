@@ -10,25 +10,25 @@ export default function Page() {
     <div className="flex flex-1 flex-col">
       <div className="@container/main grid flex-1 grid-cols-1 gap-4 py-4 md:gap-6 md:py-6">
         {/* Main content */}
-        <div className="col-span-1 flex flex-col gap-4">
+        <div className="col-span-1 flex flex-col gap-7">
           {/* KPI row + small chart */}
-          <div className="grid grid-cols-1 gap-4 px-4 lg:grid-cols-12 lg:px-6">
-            <div className="lg:col-span-8">
-              <SectionCards />
+          <div className="px-6 grid grid-cols-2 gap-7">
+            <SectionCards />
+            <ProjectionsActualsCard />
+          </div>
+          <div className="px-6 grid grid-cols-12 gap-7">
+            <div className="col-span-8">
+              <ChartAreaInteractive />
             </div>
-            <div className="lg:col-span-4">
-              <ProjectionsActualsCard />
+            <div className="col-span-4">
+              <RevenueByLocation />
             </div>
           </div>
-          <div className="px-4 lg:px-6">
-            <ChartAreaInteractive />
-          </div>
-          <div className="grid grid-cols-1 gap-4 px-4 lg:grid-cols-12 lg:px-6">
-            <div className="lg:col-span-7">
+          <div className="grid grid-cols-12 gap-7 px-6">
+            <div className="col-span-8">
               <TopProductsTable />
             </div>
-            <div className="lg:col-span-5 flex flex-col gap-4">
-              <RevenueByLocation />
+            <div className="col-span-4">
               <TotalSalesDonut />
             </div>
           </div>

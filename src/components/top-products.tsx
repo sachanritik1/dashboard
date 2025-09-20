@@ -36,7 +36,7 @@ const data = [
 
 export function TopProductsTable() {
   return (
-    <Card>
+    <Card className="h-full">
       <CardHeader>
         <CardTitle className="text-base">Top Selling Products</CardTitle>
       </CardHeader>

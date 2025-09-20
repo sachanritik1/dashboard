@@ -11,18 +11,18 @@ export function RevenueByLocation() {
     ["Singapore", "61K"],
   ];
   return (
-    <Card>
+    <Card className="h-full">
       <CardHeader>
         <CardTitle className="text-base">Revenue by Location</CardTitle>
       </CardHeader>
-      <CardContent>
-        <div className="grid grid-cols-2 gap-4">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-md border bg-muted/40">
+      <CardContent className="h-full">
+        <div className="grid grid-cols-1 gap-4 h-full">
+          <div className="relative aspect-[3/2] overflow-hidden rounded-md border bg-muted/40">
             <Image
               src="/globe.svg"
               alt="World map"
               fill
-              className="object-contain p-4 opacity-90"
+              className="object-contain opacity-90"
               priority
             />
           </div>
