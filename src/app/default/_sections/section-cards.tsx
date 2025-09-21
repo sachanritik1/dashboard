@@ -23,25 +23,23 @@ export default function SectionCard({
 }: SectionCardProps) {
   return (
     <Card
-      className={cn(
-        "@container/card py-7 flex flex-col justify-center items-center border-none shadow-none",
-        className
-      )}
+      className={cn("@container/card p-7 border-none shadow-none", className)}
     >
-      <CardContent className="px-7">
-        <h2 className="text-sm font-semibold">{title}</h2>
-        <div className="flex items-center gap-2 ">
-          <CardTitle className="text-2xl font-semibold tabular-nums">
+      <CardContent className="p-0 flex flex-col justify-between h-full gap-2">
+        <h2 className="text-xs sm:text-sm font-semibold">{title}</h2>
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
+          <CardTitle className="text-lg sm:text-2xl font-semibold tabular-nums">
             {value}
           </CardTitle>
+
           {badge ? (
             <div className="inline-flex items-center gap-1 text-xs">
+              {badge.text}
               {badge.icon === "up" ? (
                 <IconTrendingUp className="size-4" />
               ) : badge.icon === "down" ? (
                 <IconTrendingDown className="size-4" />
               ) : null}
-              {badge.text}
             </div>
           ) : null}
         </div>

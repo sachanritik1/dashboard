@@ -27,6 +27,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { Checkbox } from "@/components/ui/checkbox";
 // Removed Select-based status filter; using dropdown menu on filter icon instead
 import {
   IconChevronLeft,
@@ -178,13 +179,90 @@ export function OrdersTable({ data }: { data: Order[] }) {
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
     []
   );
+  const [rowSelection, setRowSelection] = React.useState<
+    Record<string, boolean>
+  >({});
+
+  // Selection column for checkboxes
+  const columnsWithSelect = React.useMemo(() => {
+    const selectionColumn: ColumnDef<Order> = {
+      id: "select",
+      header: ({ table }) => {
+        const selection = table.getState().rowSelection as Record<
+          string,
+          boolean
+        >;
+        const visible = table.getRowModel().rows;
+        const allVisibleSelected =
+          visible.length > 0 && visible.every((r) => selection?.[r.id]);
+        const someVisibleSelected =
+          !allVisibleSelected && visible.some((r) => selection?.[r.id]);
+        return (
+          <Checkbox
+            aria-label="Select all"
+            checked={
+              allVisibleSelected
+                ? true
+                : someVisibleSelected
+                ? "indeterminate"
+                : false
+            }
+            onClick={(e: React.MouseEvent) => e.stopPropagation()}
+            onCheckedChange={() => {
+              setRowSelection((prev) => {
+                const next = { ...(prev as Record<string, boolean>) };
+                const currentlyAll =
+                  visible.length > 0 && visible.every((r) => next[r.id]);
+                if (currentlyAll) {
+                  visible.forEach((r) => {
+                    delete next[r.id];
+                  });
+                } else {
+                  visible.forEach((r) => {
+                    next[r.id] = true;
+                  });
+                }
+                return next;
+              });
+            }}
+          />
+        );
+      },
+      cell: ({ row }) => (
+        <Checkbox
+          aria-label={`Select row ${row.id}`}
+          checked={row.getIsSelected()}
+          onClick={(e: React.MouseEvent) => e.stopPropagation()}
+          onCheckedChange={(val) => {
+            // Use tanstack's toggleSelected API when available
+            if (typeof row.toggleSelected === "function") {
+              row.toggleSelected(val === true);
+              return;
+            }
+            // Fallback: toggle in local state
+            setRowSelection((prev) => {
+              const copy = { ...(prev as Record<string, boolean>) };
+              if (val === true) copy[row.id] = true;
+              else delete copy[row.id];
+              return copy;
+            });
+          }}
+        />
+      ),
+      enableSorting: false,
+    };
+
+    return [selectionColumn, ...columns];
+  }, []);
 
   const table = useReactTable({
     data,
-    columns,
-    state: { sorting, columnFilters, globalFilter: query },
+    columns: columnsWithSelect,
+    state: { sorting, columnFilters, globalFilter: query, rowSelection },
+    enableRowSelection: true,
     onSortingChange: setSorting,
     onColumnFiltersChange: setColumnFilters,
+    onRowSelectionChange: setRowSelection,
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
@@ -250,9 +328,9 @@ export function OrdersTable({ data }: { data: Order[] }) {
           />
         </div>
       </div>
-      <div className="overflow-hidden rounded-lg border">
+      <div className="overflow-hidden">
         <Table role="table" aria-label="Orders list">
-          <TableHeader className="bg-muted">
+          <TableHeader className="bg-none">
             {table.getHeaderGroups().map((hg) => (
               <TableRow key={hg.id}>
                 {hg.headers.map((h) => (
@@ -299,7 +377,7 @@ export function OrdersTable({ data }: { data: Order[] }) {
             {table.getRowModel().rows.map((row) => (
               <TableRow
                 key={row.id}
-                className="transition-colors hover:bg-muted/50"
+                className="transition-colors border-none hover:bg-muted/50"
               >
                 {row.getVisibleCells().map((cell) => (
                   <TableCell key={cell.id}>

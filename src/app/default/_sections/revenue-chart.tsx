@@ -34,8 +34,8 @@ const chartConfig = {
       </span>
     ),
     theme: {
-      light: "oklch(0.82 0.06 290)",
-      dark: "oklch(0.76 0.06 290)",
+      light: "#A8C5DA",
+      dark: "#C6C7F8",
     },
   },
   // Soft blue for previous week (filled area)
@@ -47,8 +47,8 @@ const chartConfig = {
       </span>
     ),
     theme: {
-      light: "oklch(0.85 0.07 240)",
-      dark: "oklch(0.72 0.06 240)",
+      light: "#1C1C1C",
+      dark: "#A8C5DA",
     },
   },
   // Projection uses the same hue as current but dashed
@@ -61,9 +61,9 @@ export function RevenueChart() {
       <CardHeader>
         <CardTitle>Revenue</CardTitle>
       </CardHeader>
-      <CardContent className="px-2 pt-2 sm:px-6 sm:pt-4 h-full">
+      <CardContent className="px-4 pt-4 sm:px-6 h-full">
         <ChartContainer config={chartConfig} className="h-full w-full">
-          <AreaChart data={chartData} margin={{ left: 0, right: 0 }}>
+          <AreaChart data={chartData} margin={{ left: 4, right: 4 }}>
             <defs>
               <linearGradient id="fillPrevious" x1="0" y1="0" x2="0" y2="1">
                 <stop

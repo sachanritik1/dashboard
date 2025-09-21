@@ -40,23 +40,26 @@ export function TopProductsTable() {
       <CardHeader>
         <CardTitle className="text-base">Top Selling Products</CardTitle>
       </CardHeader>
-      <CardContent className="px-0">
+      <CardContent>
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className="pl-6 w-[45%]">Name</TableHead>
+              <TableHead className="pl-0 w-[45%]">Name</TableHead>
               <TableHead className="w-[15%]">Price</TableHead>
               <TableHead className="w-[15%]">Quantity</TableHead>
-              <TableHead className="pr-6 text-right w-[25%]">Amount</TableHead>
+              <TableHead className="text-right w-[25%]">Amount</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {data.map((row) => (
-              <TableRow key={row.name} className="hover:bg-muted/50">
-                <TableCell className="pl-6">{row.name}</TableCell>
+              <TableRow
+                key={row.name}
+                className="hover:bg-muted/50 border-none"
+              >
+                <TableCell className="pl-0">{row.name}</TableCell>
                 <TableCell className="tabular-nums">{row.price}</TableCell>
                 <TableCell className="tabular-nums">{row.qty}</TableCell>
-                <TableCell className="pr-6 text-right tabular-nums">
+                <TableCell className="text-right tabular-nums">
                   {row.amount}
                 </TableCell>
               </TableRow>
